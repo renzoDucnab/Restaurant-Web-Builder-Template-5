@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Vintage Spoon - Modern & Clean</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'clean-dark': '#1C1C1C',    // Near Black (Primary BG/Text)
+                        'clean-white': '#FFFFFF',   // Pure White (Contrast BG)
+                        'clean-accent': '#C9A043',  // Muted Gold (Elegant Highlight)
+                        'clean-text': '#4A4A4A',    // Soft Gray for body text
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--clean-dark);
+        }
+        
+        /* Hero section uses fixed background to create depth */
+        .hero-bg {
+            background-image: linear-gradient(rgba(28, 28, 28, 0.7), rgba(28, 28, 28, 0.7)), 
+                              url('https://picsum.photos/1920/1080?restaurant,fine_dining,minimalist');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Eye-catching parallax effect */
+            height: 90vh; 
+        }
+
+        section {
+            padding: 8rem 0; /* Extra whitespace for clean look */
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            border-bottom-color: #C9A043; /* Accent border on hover */
+        }
+    </style>
+</head>
+
+<body class="bg-clean-white">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // Helper component for section structure
+        const Section = ({ id, className = '', children }) => (
+            <section id={id} className={`py-32 ${className}`}>
+                <div className="max-w-7xl mx-auto px-8">
+                    {children}
+                </div>
+            </section>
+        );
+
+        // --- 1. Navbar Component (Minimalist Header) ---
+        const Navbar = () => {
+            const [isOpen, setIsOpen] = React.useState(false);
+            const navItems = [
+                { name: 'Menu', href: '#menu' },
+                { name: 'Story', href: '#story' },
+                { name: 'Visit', href: '#reservations' }
+            ];
+
+            return (
+                <header className="sticky top-0 z-50 bg-clean-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+                    <div className="max-w-7xl mx-auto px-8 flex justify-between items-center py-4">
+                        <a href="#home" className="text-3xl font-heading font-bold tracking-widest text-clean-dark transition duration-300">
+                            SPOON.
+                        </a>
+                        
+                        {/* Desktop Navigation */}
+                        <nav className="hidden md:flex space-x-10 items-center">
+                            {navItems.map(item => (
+                                <a key={item.name} href={item.href} className="text-clean-dark font-medium uppercase text-sm tracking-wider hover:text-clean-accent transition duration-300">
+                                    {item.name}
+                                </a>
+                            ))}
+                            <a href="#reservations" className="px-6 py-2 border-2 border-clean-dark text-clean-dark rounded-full font-bold hover:bg-clean-dark hover:text-clean-white transition duration-300">
+                                BOOK
+                            </a>
+                        </nav>
+
+                        {/* Mobile Menu Button */}
+                        <button className="md:hidden text-clean-dark hover:text-clean-accent" onClick={() => setIsOpen(!isOpen)}>
+                            <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}></path></svg>
+                        </button>
+                    </div>
+
+                    {/* Mobile Menu Dropdown */}
+                    <nav className={`${isOpen ? 'block' : 'hidden'} md:hidden bg-clean-white border-t border-gray-200`}>
+                        {navItems.map(item => (
+                             <a key={item.name} href={item.href} onClick={() => setIsOpen(false)} className="block py-3 px-8 text-clean-dark hover:bg-gray-100 uppercase tracking-wider">
+                                {item.name}
+                            </a>
+                        ))}
+                        <a href="#reservations" onClick={() => setIsOpen(false)} className="block py-3 px-8 bg-clean-accent text-clean-white font-bold hover:bg-clean-dark">
+                            BOOK A TABLE
+                        </a>
+                    </nav>
+                </header>
+            );
+        };
+
+        // --- 2. Hero Component (High-Impact, Fixed BG) ---
+        const Hero = () => (
+            <Section id="home" className="hero-bg flex items-center justify-center text-center !py-0" style={{ height: '90vh' }}>
+                <div className="max-w-4xl mx-4 text-white p-6 border-y-2 border-clean-accent">
+                    <p className="text-xl uppercase tracking-widest font-light text-clean-accent mb-4">Timeless Elegance in Every Plate</p>
+                    <h1 className="text-7xl md:text-9xl font-heading font-extrabold leading-none mb-6">
+                        The Spoon
+                    </h1>
+                    <p className="text-xl md:text-2xl font-body opacity-90 mb-10 italic">
+                        The intersection of refined ingredients and modern artistry.
+                    </p>
+                    <a href="#reservations" className="inline-block px-10 py-4 bg-clean-accent text-clean-dark font-bold text-lg rounded-sm shadow-xl hover:bg-clean-dark hover:text-clean-white transition duration-300 transform hover:scale-105">
+                        Reserve Your Experience
+                    </a>
+                </div>
+            </Section>
+        );
+
+        // --- 3. Menu Highlights Component (Clean Grid) ---
+        const MenuHighlight = ({ img, title, price, description }) => (
+            <div className="bg-clean-white card-hover transition duration-300 overflow-hidden">
+                <img src={img} className="w-full h-72 object-cover" alt={title}/>
+                <div className="p-6">
+                    <div className="flex justify-between items-start mb-2 border-b border-gray-200 pb-2">
+                        <h3 className="text-xl font-heading font-bold text-clean-dark">{title}</h3>
+                        <span className="text-lg font-bold text-clean-accent">${price}</span>
+                    </div>
+                    <p className="text-clean-text text-sm mt-3">{description}</p>
+                </div>
+            </div>
+        );
+
+        const MenuHighlights = () => {
+            const menuData = [
+                { img: 'https://picsum.photos/400/300?steak,plating', title: 'Grilled Filet Mignon', price: '45', description: 'Dry-aged beef, minimalist plating, celeriac puree.' },
+                { img: 'https://picsum.photos/400/300?pasta,chef', title: 'Handmade Pappardelle', price: '28', description: 'Ribbons of pasta, truffle cream, shaved Grana Padano.' },
+                { img: 'https://picsum.photos/400/300?dessert,clean', title: 'Deconstructed Chocolate', price: '14', description: 'Textures of dark chocolate, sea salt caramel, edible gold leaf.' }
+            ];
+            
+            return (
+                <Section id="menu" className="bg-gray-50 text-center">
+                    <h2 className="text-5xl font-heading font-extrabold mb-4 text-clean-dark">Signature Selections</h2>
+                    <p className="text-xl text-clean-text mb-20 max-w-3xl mx-auto">Precision, fresh ingredients, and simple presentations.</p>
+                     
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+                        {menuData.map((data, index) => (
+                            <MenuHighlight key={index} {...data} />
+                        ))}
+                    </div>
+                    
+                     <div className="mt-20">
+                        <a href="#" className="inline-block px-10 py-4 bg-clean-dark text-white font-bold rounded-sm shadow-lg hover:bg-clean-accent transition duration-300">
+                            VIEW FULL MENU
+                        </a>
+                    </div>
+                </Section>
+            );
+        };
+
+        // --- 4. Our Story / Ambiance Component (Pure Contrast) ---
+        const OurStory = () => (
+            <Section id="story" className="bg-clean-dark text-clean-white">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div className="lg:pr-12">
+                        <span className="text-sm font-semibold uppercase tracking-widest text-clean-accent">Our Philosophy</span>
+                        <h3 className="text-5xl font-heading font-bold mt-2 mb-6">Respecting the Ingredient.</h3>
+                        <p className="text-lg mb-6 text-clean-white/80 font-light leading-relaxed">
+                            We operate on the principle that true luxury is simplicity. Every element, from the locally-sourced produce to the architectural lines of the dining room, is intentional and designed to focus entirely on the culinary journey.
+                        </p>
+                        <p className="mb-8 text-clean-accent font-medium">
+                            It is not just a meal; it is a perfectly curated moment.
+                        </p>
+                        <a href="#reservations" className="inline-block px-8 py-3 border-2 border-clean-accent text-clean-accent font-semibold hover:bg-clean-accent hover:text-clean-dark transition duration-300">
+                            Discover the Ambiance →
+                        </a>
+                    </div>
+                    <div>
+                        <img src="https://picsum.photos/600/400?restaurant,bar,minimalist" className="w-full h-auto rounded-none shadow-2xl border-4 border-clean-accent" alt="Minimalist bar interior"/>
+                    </div>
+                </div>
+            </Section>
+        );
+
+        // --- 5. Reservation CTA Component (Clean & Direct) ---
+        const ReservationCTA = () => (
+            <Section id="reservations" className="bg-clean-white text-center">
+                <h2 className="text-5xl font-heading font-extrabold mb-4 text-clean-dark">Make Your Reservation</h2>
+                <p className="text-xl font-body mb-12 max-w-4xl mx-auto text-clean-text">
+                    Limited seating ensures an exclusive, intimate experience. Book your date and time directly below.
+                </p>
+                <a href="tel:5551234567" className="inline-block px-12 py-5 bg-clean-accent text-clean-dark font-bold text-xl rounded-sm shadow-2xl hover:bg-clean-dark hover:text-clean-white transition duration-300 transform hover:scale-105">
+                    BOOK NOW
+                </a>
+            </Section>
+        );
+
+        // --- 6. Footer Component ---
+        const Footer = () => (
+            <footer className="bg-clean-dark text-gray-400 py-8">
+                <div className="max-w-7xl mx-auto px-8 text-center md:flex md:justify-between md:items-center">
+                    <p className="text-sm mb-4 md:mb-0">© 2025 The Spoon. All Rights Reserved.</p>
+                    <div className="text-sm space-x-6">
+                        <a href="#" className="hover:text-clean-accent transition duration-300">Privacy</a>
+                        <a href="#" className="hover:text-clean-accent transition duration-300">Press</a>
+                        <a href="#" className="hover:text-clean-accent transition duration-300">Careers</a>
+                    </div>
+                </div>
+            </footer>
+        );
+
+        // --- Main App Component ---
+        const App = () => (
+            <>
+                <Navbar />
+                <main>
+                    <Hero />
+                    <MenuHighlights />
+                    <OurStory />
+                    <ReservationCTA />
+                </main>
+                <Footer />
+            </>
+        );
+
+        // Render the App component into the root div
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
